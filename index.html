@@ -175,15 +175,14 @@ C.addEventListener('click',e=>{const n=e.target.closest('.n[data-g]');const g=n?
 if(!g&&!F)return;F=(!g||F===g)?null:g;C.classList.toggle('has-focus',!!F);C.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x.dataset.g===F))});
 /* certs */
 const certs=[
-['Power BI','365 Data Science','2026','DAX, Modélisation, Dashboards','certs/power-bi.jpg','#'],
-['SQL','365 Data Science','2026','Jointures, Agrégations, Window functions','certs/sql.jpg','#'],
-['Python','365 Data Science','2026','Pandas, NumPy, Visualisation','certs/python.jpg','#'],
-['dbt Fundamentals','dbt Labs','2026','Modèles, Tests, Documentation','certs/dbt.jpg','#'],
-['Databricks Fundamentals','Databricks Academy','2026','Lakehouse, Notebooks, Delta','certs/databricks.jpg','#'],
-['Git & GitHub','365 Data Science','2026','Versioning, Branches, Collaboration','certs/git-github.jpg','#'],
-['AI for Analytics','365 Data Science','2026','IA générative, Automatisation, Insights','certs/ai-for-analytics.jpg','#'],
-['Cloud Computing','365 Data Science','2026','IaaS / PaaS / SaaS, Stockage, Sécurité','certs/cloud-computing.jpg','#'],
-['Project Management','MOOC GdP 16','2020','Planification, Pilotage, Risques','certs/project-management.jpg','#']];
+['SQL','365 Data Science','2026','Window Functions, CTEs, Subqueries','certs/advanced-sql.jpg','https://learn.365datascience.com/c/a6717b9a97/'],
+['Power BI','365 Data Science','2026','DAX, Power Query, RLS','certs/power-bi.jpg','https://learn.365datascience.com/c/ea279583cc/'],
+['SQL for Data Engineering','365 Data Science','2026','Data Modeling, ETL Pipelines, Query Optimization','certs/advanced-sql-data-engineering.jpg','https://learn.365datascience.com/c/119522086e/'],
+['Databricks Fundamentals','Databricks','2026','Lakehouse, Unified Governance, Open Formats','certs/databricks-fundamentals.jpg','https://credentials.databricks.com/78ae27d1-3575-4972-9be0-ad1b76924bd1#acc.Man45dxz'],
+['Databricks Data Governance','Databricks','2026','Unity Catalog, Data Quality, Security','certs/databricks-data-governance.jpg','https://credentials.databricks.com/c57c7277-fe7e-4fe9-8ce7-08cd936efe55#acc.QtB1VIlq'],
+['Git & GitHub','365 Data Science','2026','Branches, Pull Requests, Version Control','certs/git-github.jpg','https://learn.365datascience.com/c/04d313c85c/'],
+['Claude for Data Analysis','365 Data Science','2026','Prompt Engineering, Data Analysis, Visualisation','certs/claude-data-analysis.jpg','https://learn.365datascience.com/c/ec6f5a7c42/'],
+['ChatGPT for Data Science','365 Data Science','2026','Data Cleaning, Feature Engineering, Code Assistance','certs/chatgpt-data-science.jpg','https://learn.365datascience.com/c/0716b6404e/']];
 const S=certs.map((c,i)=>{const h=i*40;return 'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="700" height="490" viewBox="0 0 700 490"><rect width="700" height="490" fill="hsl(${h},55%,90%)"/><rect x="20" y="20" width="660" height="450" fill="none" stroke="hsl(${h},60%,35%)" stroke-width="4"/><text x="350" y="120" text-anchor="middle" font-family="Georgia,serif" font-size="22" letter-spacing="8" fill="#333">CERTIFICAT</text><text x="350" y="260" text-anchor="middle" font-family="Georgia,serif" font-size="36" font-weight="bold" fill="hsl(${h},60%,25%)">${c[0].replace('&','&amp;')}</text><text x="350" y="330" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#555">${c[1]} · ${c[2]}</text></svg>`)});
 const stage=document.getElementById('stage'),dots=document.getElementById('dots');let cur=0;
 stage.innerHTML=certs.map((c,i)=>`<div class="card" data-i="${i}"><div class="inner"><div class="face"><img src="${c[4]}" alt="Certificat ${c[0]}" draggable="false" onerror="this.onerror=null;this.src=S[${i}]"></div><div class="face back"><h3>${c[0]}</h3><div class="org">${c[1]}<i>|</i>${c[2]}</div><p class="sk"><b>Compétences :</b> ${c[3]}</p><a href="${c[5]}" target="_blank" rel="noopener">Vérifier le certificat</a></div></div></div>`).join('');
